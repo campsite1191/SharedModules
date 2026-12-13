@@ -20,7 +20,7 @@ project.ext {
     // - Backup/restore can access to the external directory
     // - Disabled auto start of the background service (e.g. remote control service)
     targetSdkVersion = 34 // 29 latest with lecacy storage access, 27 - latest with mouse dpad emulaton
-    compileSdkVersion = 37 // okhttp 5.5+ requires 37, 5.4 36; work-runtime 2.10+ 35
+    compileSdkVersion = 'android-37.1' // okhttp 5.5+ requires 37, 5.4 36; work-runtime 2.10+ 35
     buildToolsVersion = '30.0.3'
     //gradleVersion = '6.9.1' // https://developer.android.com/studio/releases/gradle-plugin#updating-gradle
     //androidGradleVersion = '4.0.0+' // last version compatible with IntellJ 2020.3
@@ -63,7 +63,9 @@ project.ext {
     checkerframeworkVersion = '2.5.0'
     testRunnerVersion = '1.0.2'
     // materialVersion = '1.2.1'
-    materialVersion = '1.5.0' // MaterialPicker dark style fix
+    materialVersion = '1.13.0' // Material3 Expressive styles and motion interpolators
+    composeBomVersion = '2026.12.00' // aligns the Compose libraries below
+    tvMaterialVersion = '1.1.0' // androidx.tv:tv-material (Compose Material3 for TV)
     flexboxVersion = '3.0.0'
     
     legacyExoplayerVersion = '2.9.6'
