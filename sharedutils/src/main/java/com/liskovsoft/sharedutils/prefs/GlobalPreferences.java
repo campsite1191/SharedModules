@@ -5,8 +5,6 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
-import com.liskovsoft.sharedutils.helpers.DateHelper;
-
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -172,7 +170,7 @@ final public class GlobalPreferences extends SharedPreferencesBase {
     }
 
     public int getPreferredDnsType() {
-        return getInt(PREFERRED_DNS_TYPE, DNS_TYPE_IPV4);
+        return getInt(PREFERRED_DNS_TYPE, DNS_TYPE_SYSTEM);
     }
 
     public void setPreferredDnsType(int dnsType) {
@@ -230,7 +228,7 @@ final public class GlobalPreferences extends SharedPreferencesBase {
      * The player's error fixing may switch the DNS to Google's when its lookups fail, whatever DNS is chosen
      */
     public boolean isDnsFixEnabled() {
-        return getBoolean(DNS_FIX_ENABLED, true);
+        return getBoolean(DNS_FIX_ENABLED, false);
     }
 
     public void setDnsFixEnabled(boolean enable) {
@@ -242,7 +240,7 @@ final public class GlobalPreferences extends SharedPreferencesBase {
      * Read at each lookup, so a switch applies without a restart.
      */
     public boolean isIpv6TestEnabled() {
-        return getBoolean(IPV6_TEST_ENABLED, true);
+        return getBoolean(IPV6_TEST_ENABLED, false);
     }
 
     public void setIpv6TestEnabled(boolean enable) {
@@ -258,7 +256,7 @@ final public class GlobalPreferences extends SharedPreferencesBase {
     }
 
     public boolean is24HourLocaleEnabled() {
-        return getBoolean(IS_24_HOUR_LOCALE_ENABLED, DateHelper.is24HourLocale());
+        return getBoolean(IS_24_HOUR_LOCALE_ENABLED, true);
     }
 
     public void set24HourLocaleEnabled(boolean enable) {
