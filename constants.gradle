@@ -32,10 +32,10 @@ project.ext {
     // The Kotlin compiler (kotlin-gradle-plugin in the root build.gradle, above the 2.2.10 that AGP's built-in Kotlin brings) and the forced kotlin-stdlib.
     // okhttp 5.3+ requires kotlin-stdlib 2.2.21+.
     kotlinVersion = '2.2.21'
-    kotlinxVersion = '1.10.2' // 1.11+ requires kotlin-stdlib 2.2.20+. https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-android
+    kotlinxVersion = '1.11.0' // requires kotlin-stdlib 2.2.20+. https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-android
     // NOTE: Kotlin core 1.7.0 has 'resource android:attr/lStar not found' error (dialog black background bug)
-    kotlinCoreXVersion = '1.13.1' // 1.15+ requires compileSdk 35+. https://mvnrepository.com/artifact/androidx.core/core-ktx
-    coreXVersion = '1.13.1' // keep in step with kotlinCoreXVersion
+    kotlinCoreXVersion = '1.19.1' // 1.15+ requires compileSdk 35+, 1.19 requires 37. https://mvnrepository.com/artifact/androidx.core/core-ktx
+    coreXVersion = '1.19.1' // keep in step with kotlinCoreXVersion
     appCompatXVersion = '1.2.0' // old: 1.0.0
     leanbackXVersion = '1.0.0'
     tvproviderXVersion = '1.1.0'
@@ -45,10 +45,10 @@ project.ext {
     interpolatorXVersion = '1.0.0'
     cardviewXVersion = '1.0.0'
     legacySupportV4XVersion = '1.0.0'
-    annotationXVersion = '1.10.0' // webkit and tvprovider require 1.8.1+, cronet-okhttp 1.9.1, okhttp 5.4+ 1.10.0
-    recyclerviewXVersion = '1.3.2' // 1.4.0 requires compileSdk 35+
+    annotationXVersion = '1.11.0' // webkit and tvprovider require 1.8.1+, cronet-okhttp 1.9.1, okhttp 5.4+ 1.10.0
+    recyclerviewXVersion = '1.4.0' // 1.4.0 requires compileSdk 35+
     preferenceXVersion = '1.1.0' // Note: 1.2.0 Requires multiple androidx.lifecycle libs
-    mediaXVersion = '1.7.0' // exoplayer fix
+    mediaXVersion = '1.8.0' // exoplayer fix
     constraintLayoutXVersion = '1.1.2'
     supportVersion = '28.0.0'
     dexmakerVersion = '1.2'
@@ -58,7 +58,7 @@ project.ext {
     hamcrestVersion = '1.3'
     powermockVersion = '1.6.2'
     truthVersion = '0.39'
-    robolectricVersion = '4.17'
+    robolectricVersion = '4.18.1'
     autoValueVersion = '1.6'
     checkerframeworkVersion = '2.5.0'
     testRunnerVersion = '1.0.2'
@@ -84,9 +84,9 @@ project.ext {
     cronetOkHttpVersion = '0.1.2' // built for Cronet 500 and OkHttp 5
     
     espressoVersion = '3.7.0'
-    retrofitVersion = '2.12.0'
-    gsonVersion = '2.13.1' // the version converter-gson (retrofitVersion) is built against
-    jsonPathVersion = '2.9.0'
+    retrofitVersion = '3.0.0'
+    gsonVersion = '2.15.0' // the version converter-gson (retrofitVersion) is built against
+    jsonPathVersion = '2.10.0' // 3.0+ requires Java 17 and Jackson 3
     
     ottoVersion = '1.3.8'
     okhttpVersion = '5.5.1' // requires kotlin-stdlib 2.2.21+ (kotlinVersion) and androidx.annotation 1.10.0+
@@ -106,7 +106,7 @@ project.ext {
     rxJavaVersion = '2.2.21'
     diskLruCacheVersion = '2.0.2'
     diskLruCacheDevVersion = '3e016356cfc7e5f9644a7a732fe0223e9742e024' // com.github.JakeWharton:DiskLruCache:
-    dnsjavaVersion = '3.6.5' // uses java.time and java.nio.file (API 26+): the app module enables core library desugaring (nio)
+    dnsjavaVersion = '3.7.1' // uses java.time and java.nio.file (API 26+): the app module enables core library desugaring (nio)
     // dnsjavaVersion = '2.1.9' // the latest with api 17 support
     xwalkSharedVersion = '23.53.589.4'
     xwalkCoreLibraryVersion = '23.53.589.4'
@@ -141,7 +141,7 @@ project.ext {
     
     workVersion = '2.12.0' // requires compileSdk 35. https://mvnrepository.com/artifact/androidx.work/work-runtime
     //workVersion = '2.8.1' // no SQLiteCursor crash on Android 8
-    guavaVersion = '31.1-android' // Work library deps
+    guavaVersion = '33.8.0-android' // Work library deps
     liveDataVersion = '2.1.0'
     browserXVersion = '1.3.0'
 
@@ -151,8 +151,8 @@ project.ext {
     netcipherVersion = '2.1.0'
     
     florianingerlRegexVersion = '1.1.11'
-    webkitVersion = '1.17.1'
+    webkitVersion = '1.18.0'
     nanojsonVersion = '1.7'
-    conscryptVersion = '2.7.0'
+    conscryptVersion = '2.10.0'
     desugarJdkLibsVersion = '2.1.5'
 }
