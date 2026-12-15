@@ -46,7 +46,7 @@ allprojects {
         resolutionStrategy.force 'androidx.core:core-ktx:' + kotlinCoreXVersion
         resolutionStrategy.force 'androidx.core:core:' + coreXVersion
         resolutionStrategy.force 'androidx.annotation:annotation:' + annotationXVersion
-        resolutionStrategy.force 'org.chromium.net:cronet-api:' + cronetApiVersion
+        resolutionStrategy.force 'org.chromium.net:cronet:' + cronetApiVersion
         resolutionStrategy.force 'androidx.multidex:multidex:' + multiDexVersion
     }
 }

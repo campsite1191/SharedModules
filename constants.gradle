@@ -77,11 +77,11 @@ project.ext {
     amazonExoplayerJitpackVersion = 'amazon~r2.12.1-SNAPSHOT'
     // playServicesCronetVersion = '18.0.1'
     // cronetApiVersion = '119.6045.31' // for testing (latest with Java 14 support) https://mvnrepository.com/artifact/org.chromium.net/cronet-api
-    cronetApiVersion = '143.7445.0' // requires API 23+
+    cronetApiVersion = '500.1.0' // Cronet 500 (Chromium 155), requires API 24+
     // cronetApiVersion = '105.5195.68' // latest version with Android 4.4 support
     // cronetApiVersion = '98.4758.101' // fast too
     // cronetApiVersion = '75.3770.101' // the fastest one (best choice)
-    cronetOkHttpVersion = '0.1.1' // 0.1.2 pulls in the separate org.chromium.net:cronet 500.x artifacts
+    cronetOkHttpVersion = '0.1.2' // built for Cronet 500 and OkHttp 5
     
     espressoVersion = '3.7.0'
     retrofitVersion = '2.12.0'

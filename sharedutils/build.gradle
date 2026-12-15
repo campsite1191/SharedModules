@@ -61,10 +61,10 @@ dependencies {
     // Both libraries should be present.
     // Use specific version of Cronet instead of one hardcoded inside okhttp extension
     // implementation 'com.google.android.gms:play-services-cronet:' + playServicesCronetVersion
-    implementation 'org.chromium.net:cronet-api:' + cronetApiVersion
-    
-    // Cronet provider support (native, gms).
-    implementation 'org.chromium.net:cronet-embedded:' + cronetApiVersion
+    implementation 'org.chromium.net:cronet:' + cronetApiVersion
+
+    // Cronet provider support (native, gms). Cronet 500 ships the native library separately.
+    implementation 'org.chromium.net:cronet-bundled:' + cronetApiVersion
 
     implementation 'com.google.code.gson:gson:' + gsonVersion
 
