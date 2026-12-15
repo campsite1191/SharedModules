@@ -151,22 +151,7 @@ class UrlEncodedQueryStringBase {
 		 * Specification: application/x-www-form-urlencoded</a>.
 		 */
 
-		AMPERSAND {
-
-			/**
-			 * Returns a String representation of this Separator.
-			 * <p>
-			 * The String representation matches that defined by the <a
-			 * href="http://www.w3.org/TR/REC-html40/interact/forms.html#h-17.13.4.1">HTML 4.01
-			 * Specification: application/x-www-form-urlencoded</a>.
-			 */
-
-			@Override
-			public String toString() {
-
-				return "&";
-			}
-		},
+		AMPERSAND("&"),
 
 		/**
 		 * A semicolon <code>;</code> - the separator recommended by <a
@@ -174,22 +159,28 @@ class UrlEncodedQueryStringBase {
 		 * Ampersands in URI attribute values</a>.
 		 */
 
-		SEMICOLON {
+		SEMICOLON(";");
 
-			/**
-			 * Returns a String representation of this Separator.
-			 * <p>
-			 * The String representation matches that defined by the <a
-			 * href="http://www.w3.org/TR/html401/appendix/notes.html#h-B.2.2">HTML 4.01
-			 * Specification: Ampersands in URI attribute values</a>.
-			 */
+		private final String mValue;
 
-			@Override
-			public String toString() {
+		Separator( final String value ) {
 
-				return ";";
-			}
-		};
+			mValue = value;
+		}
+
+		/**
+		 * Returns a String representation of this Separator.
+		 * <p>
+		 * The String representation matches that defined by the <a
+		 * href="http://www.w3.org/TR/REC-html40/interact/forms.html#h-17.13.4.1">HTML 4.01
+		 * Specification: application/x-www-form-urlencoded</a>.
+		 */
+
+		@Override
+		public String toString() {
+
+			return mValue;
+		}
 	}
 
 	/**
@@ -285,7 +276,7 @@ class UrlEncodedQueryStringBase {
 	 * later nominates as their <code>toString</code> output parameter.
 	 */
 
-	private static final String				PARSE_PARAMETER_SEPARATORS	= String.valueOf( Separator.AMPERSAND ) + Separator.SEMICOLON;
+	private static final String				PARSE_PARAMETER_SEPARATORS	= Separator.AMPERSAND.toString() + Separator.SEMICOLON.toString();
 
 	//
 	// Private members
@@ -755,7 +746,7 @@ class UrlEncodedQueryStringBase {
 		for ( String name : this.queryMap.keySet() ) {
 			for ( String value : this.queryMap.get( name ) ) {
 				if ( builder.length() != 0 ) {
-					builder.append( separator );
+					builder.append( separator.toString() );
 				}
 
 				// Encode names and values. Do this in toString(), rather than
