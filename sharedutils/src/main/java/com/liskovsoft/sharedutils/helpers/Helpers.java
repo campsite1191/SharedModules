@@ -750,9 +750,16 @@ public final class Helpers {
     }
 
     private static boolean hasNotch(Context context) {
-        return VERSION.SDK_INT >= 30
-                && context.getDisplay() != null
-                && context.getDisplay().getCutout() != null;
+        if (VERSION.SDK_INT < 30) {
+            return false;
+        }
+
+        try {
+            // A context with no display of its own (a background one) has no notch to fit
+            return context.getDisplay() != null && context.getDisplay().getCutout() != null;
+        } catch (UnsupportedOperationException e) {
+            return false;
+        }
     }
 
     /**
